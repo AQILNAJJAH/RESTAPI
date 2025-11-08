@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-image: url('uums.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #120505;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 2px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h2>Edit Student Details</h2>
+    <form id="edit-student-form" onsubmit="editStudent(); return false;">
+        <label for="edit-name">Name:</label>
+        <input type="text" id="edit-name" required>
+
+        <label for="edit-email">Email:</label>
+        <input type="email" id="edit-email" required>
+
+        <label for="edit-dob">Date of Birth:</label>
+        <input type="date" id="edit-dob" required>
+
+        <label for="edit-matric_number">Matric Number:</label>
+        <input type="text" id="edit-matric_number" required>
+
+        <label>Gender:</label>
+        <input type="radio" id="edit-male" name="edit-gender" value="male" required>
+        <label for="edit-male">Male</label>
+        <input type="radio" id="edit-female" name="edit-gender" value="female" required>
+        <label for="edit-female">Female</label>
+
+        <label for="edit-programs">Programs:</label>
+        <select id="edit-programs" required>
+            <option value="Bachelor of Accounting (Information System) with Honours">Bachelor of Accounting (Information System) with Honours</option>
+    <option value="Bachelor of Accounting with Honours">Bachelor of Accounting with Honours</option>
+    <option value="Bachelor of Applied History with Honours">Bachelor of Applied History with Honours</option>
+    <option value="Bachelor of Applied Linguistics and Business Administration with Honours">Bachelor of Applied Linguistics and Business Administration with Honours</option>
+    <option value="Bachelor of Arts in Contemporary Literature and Creative Industry Management (Honours)">Bachelor of Arts in Contemporary Literature and Creative Industry Management (Honours)</option>
+    <option value="Bachelor of Arts in Linguistics and Information Technology (Honours)">Bachelor of Arts in Linguistics and Information Technology (Honours)</option>
+    <option value="Bachelor of Business Administration (Golf Management) with Honours">Bachelor of Business Administration (Golf Management) with Honours</option>
+    <option value="Bachelor of Business Administration (Logistics and Transportation) with Honours">Bachelor of Business Administration (Logistics and Transportation) with Honours</option>
+    <option value="Bachelor of Business Administration with Honours">Bachelor of Business Administration with Honours</option>
+    <option value="Bachelor of Communication with Honours">Bachelor of Communication with Honours</option>
+    <option value="Bachelor of Computer Science with Honours">Bachelor of Computer Science with Honours</option>
+    <option value="Bachelor of Counselling with Honours">Bachelor of Counselling with Honours</option>
+    <option value="Bachelor of Creative Industry Management with Honours">Bachelor of Creative Industry Management with Honours</option>
+    <option value="Bachelor of Development Management with Honours">Bachelor of Development Management with Honours</option>
+    <option value="Bachelor of Education with Honours (Accounting)">Bachelor of Education with Honours (Accounting)</option>
+    <option value="Bachelor of Education with Honours (Business Management)">Bachelor of Education with Honours (Business Management)</option>
+    <option value="Bachelor of Education with Honours (Guidance and Counselling)">Bachelor of Education with Honours (Guidance and Counselling)</option>
+    <option value="Bachelor of Education with Honours (Moral Education)">Bachelor of Education with Honours (Moral Education)</option>
+    <option value="Bachelor of Entrepreneurship with Honours">Bachelor of Entrepreneurship with Honours</option>
+    <option value="Bachelor of Entrepreneurship with Honours (Mode 2u2i)">Bachelor of Entrepreneurship with Honours (Mode 2u2i)</option>
+    <option value="Bachelor of Event Management with Honours">Bachelor of Event Management with Honours</option>
+    <option value="Bachelor of Finance with Honours">Bachelor of Finance with Honours</option>
+    <option value="Bachelor of Science with Honours (Information Technology)">Bachelor of Science with Honours (Information Technology)</option>
+</select>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <script>
+        // Fetch existing student data and populate the form
+        window.onload = async function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const studentId = urlParams.get('id');
+    
+            try {
+                const response = await fetch(`http://localhost:3000/api/v1/students/${studentId}`);
+                const studentData = await response.json();
+    
+                // Populate the form fields with existing data
+                document.getElementById('edit-name').value = studentData[0].name;
+                document.getElementById('edit-email').value = studentData[0].email;
+    
+                // Format the date to "yyyy-MM-dd"
+                const dob = new Date(studentData[0].dob);
+                const formattedDob = dob.toISOString().split('T')[0];
+                document.getElementById('edit-dob').value = formattedDob;
+    
+                document.getElementById('edit-matric_number').value = studentData[0].matric_number;
+    
+                // Set the radio button for gender based on existing data
+                const genderRadio = document.querySelector(`input[name="edit-gender"][value="${studentData[0].gender}"]`);
+                if (genderRadio) {
+                    genderRadio.checked = true;
+                }
+    
+                // Set the selected option for programs based on existing data
+                document.getElementById('edit-programs').value = studentData[0].programs;
+            } catch (error) {
+                console.error('Error fetching student data:', error);
+            }
+        };
+    
+        // Add your editStudent function implementation here
+        async function editStudent() {
+            // Get the updated values from the form
+            const id = parseInt(new URLSearchParams(window.location.search).get('id'));
+            const name = document.getElementById('edit-name').value;
+            const email = document.getElementById('edit-email').value;
+            const dob = document.getElementById('edit-dob').value;
+            const matric_number = document.getElementById('edit-matric_number').value;
+            const gender = document.querySelector('input[name="edit-gender"]:checked').value;
+            const programs = document.getElementById('edit-programs').value;
+    
+            // Calculate age based on the new date of birth
+            const today = new Date();
+            const birthDate = new Date(dob);
+            const age = today.getFullYear() - birthDate.getFullYear();
+    
+            try {
+                const response = await fetch(`http://localhost:3000/api/v1/students/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        age,
+                        dob,
+                        matric_number,
+                        gender,
+                        programs,
+                    }),
+                });
+    
+                if (response.ok) {
+                    // If the request is successful, redirect to the index.html page
+                    window.location.href = 'index.html';
+                } else {
+                    console.error('Failed to update student:', response.statusText);
+                }
+            } catch (error) {
+                console.error('Error updating student:', error);
+            }
+        }
+    </script>

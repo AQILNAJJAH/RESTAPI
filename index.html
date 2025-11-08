@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script defer src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+    
+    <style>
+
+    body {
+        margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-image: url('uums.jpg');
+            color: #120505;
+            text-align: center;
+}
+
+header, section, footer {
+    margin: 20px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-gap: 5px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 2px solid #d4aa73;
+    text-align: left;
+    padding: 8px;
+}
+
+thead {
+    background-color: #426e57;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #426e57;
+}
+
+footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+form {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+
+</head>
+<body>
+    <header>
+        <h1>Student Portal</h1>
+    </header>
+<section>
+    <h2>Add New Student</h2>
+    <form id="add-student-form" onsubmit="addStudent(); return false;">
+        <label for="name">Name:</label>
+        <input type="text" id="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" required>
+
+        <label for="matric_number">Matric Number:</label>
+<input type="text" id="matric_number" required>
+
+<label>Gender:</label>
+<input type="radio" id="male" name="gender" value="male" required>
+<label for="male">Male</label>
+<input type="radio" id="female" name="gender" value="female" required>
+<label for="female">Female</label>
+
+<label for="programs">Programs:</label>
+<select id="programs" required>
+    <option value="Bachelor of Accounting (Information System) with Honours">Bachelor of Accounting (Information System) with Honours</option>
+    <option value="Bachelor of Accounting with Honours">Bachelor of Accounting with Honours</option>
+    <option value="Bachelor of Applied History with Honours">Bachelor of Applied History with Honours</option>
+    <option value="Bachelor of Applied Linguistics and Business Administration with Honours">Bachelor of Applied Linguistics and Business Administration with Honours</option>
+    <option value="Bachelor of Arts in Contemporary Literature and Creative Industry Management (Honours)">Bachelor of Arts in Contemporary Literature and Creative Industry Management (Honours)</option>
+    <option value="Bachelor of Arts in Linguistics and Information Technology (Honours)">Bachelor of Arts in Linguistics and Information Technology (Honours)</option>
+    <option value="Bachelor of Business Administration (Golf Management) with Honours">Bachelor of Business Administration (Golf Management) with Honours</option>
+    <option value="Bachelor of Business Administration (Logistics and Transportation) with Honours">Bachelor of Business Administration (Logistics and Transportation) with Honours</option>
+    <option value="Bachelor of Business Administration with Honours">Bachelor of Business Administration with Honours</option>
+    <option value="Bachelor of Communication with Honours">Bachelor of Communication with Honours</option>
+    <option value="Bachelor of Computer Science with Honours">Bachelor of Computer Science with Honours</option>
+    <option value="Bachelor of Counselling with Honours">Bachelor of Counselling with Honours</option>
+    <option value="Bachelor of Creative Industry Management with Honours">Bachelor of Creative Industry Management with Honours</option>
+    <option value="Bachelor of Development Management with Honours">Bachelor of Development Management with Honours</option>
+    <option value="Bachelor of Education with Honours (Accounting)">Bachelor of Education with Honours (Accounting)</option>
+    <option value="Bachelor of Education with Honours (Business Management)">Bachelor of Education with Honours (Business Management)</option>
+    <option value="Bachelor of Education with Honours (Guidance and Counselling)">Bachelor of Education with Honours (Guidance and Counselling)</option>
+    <option value="Bachelor of Education with Honours (Moral Education)">Bachelor of Education with Honours (Moral Education)</option>
+    <option value="Bachelor of Entrepreneurship with Honours">Bachelor of Entrepreneurship with Honours</option>
+    <option value="Bachelor of Entrepreneurship with Honours (Mode 2u2i)">Bachelor of Entrepreneurship with Honours (Mode 2u2i)</option>
+    <option value="Bachelor of Event Management with Honours">Bachelor of Event Management with Honours</option>
+    <option value="Bachelor of Finance with Honours">Bachelor of Finance with Honours</option>
+    <option value="Bachelor of Science with Honours (Information Technology)">Bachelor of Science with Honours (Information Technology)</option>
+</select>
+        <button type="submit">Add Student</button>
+    </form>
+</section>
+
+<section>
+    <h2>Search Student</h2>
+    <label for="search-id">Enter Student ID:</label>
+    <input type="text" id="search-id" placeholder="Enter ID">
+    <button onclick="searchStudent()">Search</button>
+</section>
+
+<style>
+        table {
+          font-family: arial, sans-serif;
+          border-collapse: collapse;
+          width: 100%;
+        }
+        
+        td, th {
+          border: 2px solid #d4aa73;
+          text-align: left;
+          padding: 8px;
+        }
+        
+        tr:nth-child(even) {
+          background-color: #426e57;
+        }
+
+        tr:nth-child(odd) {
+          background-color: #bfce8f;
+        }
+        </style>
+        <section>
+            <h2>Student List</h2>
+            <table id="student-list">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Age</th>
+                        <th>Date of Birth</th>
+                        <th>Matric Number</th>
+                        <th>Gender</th>
+                        <th>Programs</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>   
+
+    <footer>
+        <p>&copy; 2024 Student Portal</p>
+    </footer>
+</body>
+</html>
